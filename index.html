@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio | Kumaran S</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent: #3858f8;
+      --accent-2: #6e8bff;
+      --dark: #0f1720;
+      --muted: #6b7280;
+      --bg: #f7f7f7;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      scroll-behavior: smooth;
+      color: #111827;
+    }
+
+    /* NAVBAR */
+    .site-nav {
+      background: linear-gradient(90deg, var(--dark) 0%, #0b1220 100%);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1030;
+      box-shadow: 0 2px 10px rgba(2, 6, 23, 0.15);
+    }
+
+    .site-nav .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .site-nav .brand {
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      text-decoration: none;
+    }
+
+    .site-nav .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .site-nav a.nav-link {
+      color: #e6eefc;
+      text-decoration: none;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .site-nav a.nav-link:hover,
+    .site-nav a.nav-link:focus {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--accent-2);
+      text-decoration: none;
+    }
+
+    /* make room for fixed navbar */
+    main {
+      padding-top: 84px;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: #fff;
+      padding: 90px 1rem;
+      text-align: center;
+    }
+
+    .hero .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 24px rgba(47, 56, 255, 0.12);
+      display: inline-block;
+      background: #fff;
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      margin: 18px 0 8px;
+    }
+
+    .hero p.lead {
+      opacity: 0.95;
+      margin-bottom: 12px;
+    }
+
+    .btn-resume {
+      background: #fff;
+      color: var(--accent);
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 0.6rem 1.2rem;
+      transition: all 0.2s ease;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-resume:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* SECTIONS */
+    section.container-section {
+      padding: 64px 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: transparent;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    /* PROJECT CARDS */
+    .project-card {
+      border: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(56, 88, 248, 0.25);
+    }
+
+    .project-card img {
+      height: 190px;
+      object-fit: cover;
+      width: 100%;
+      display: block;
+    }
+
+    /* Skill badges */
+    .badge.bg-primary {
+      background: linear-gradient(135deg, #3858f8, #6e8bff);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #3858f8, #6e8bff);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #6e8bff, #3858f8);
+    }
+
+    /* ABOUT / CONTACT text styles */
+    .muted {
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    footer.site-footer {
+      background: #0b1220;
+      color: #dbeafe;
+      padding: 32px 1rem;
+      margin-top: 32px;
+    }
+
+    footer .f-links a {
+      color: #cfe8ff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 500;
+    }
+
+    footer .f-links a:hover {
+      color: var(--accent-2);
+      text-decoration: underline;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width:768px) {
+      .site-nav .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 64px 1rem;
+      }
+
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="site-nav" role="banner">
+    <div class="nav-container">
+      <a class="brand" href="#home">Kumaran S</a>
+
+      <nav class="nav-links" role="navigation" aria-label="Main navigation">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="#profiles">Connect</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <img src="my_pic.jpg" alt="Kumaran photo" class="avatar">
+      <h1>Hi, I'm <strong>Kumaran S</strong></h1>
+      <p class="lead">Data Analyst • Power BI • Python • SQL</p>
+      <a href="/Kumaran_S_Resume_DataAnalyst.pdf" download class="btn-resume">Download Resume</a>
+    </div>
+  </section>
+
+  <style>
+    /* NAVBAR */
+    .site-nav {
+      background: linear-gradient(90deg, #0f1720, #0b1220);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1030;
+      box-shadow: 0 2px 10px rgba(2, 6, 23, 0.15);
+      padding: 0.5rem 1rem;
+    }
+
+    .site-nav .brand {
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      font-size: 1.25rem;
+      text-decoration: none;
+    }
+
+    .site-nav .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .site-nav .nav-link {
+      color: #e6eefc;
+      text-decoration: none;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .site-nav .nav-link:hover,
+    .site-nav .nav-link:focus {
+      background: rgba(255, 255, 255, 0.1);
+      color: #6e8bff;
+    }
+
+    .site-nav .resume-link {
+      background: #6e8bff;
+      color: #fff !important;
+      padding: 0.4rem 0.9rem;
+      transition: 0.3s;
+    }
+
+    .site-nav .resume-link:hover {
+      background: #3858f8;
+      transform: translateY(-2px);
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(120deg, #3858f8, #6e8bff);
+      color: #fff;
+      padding: 120px 1rem 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -20%;
+      width: 140%;
+      height: 140%;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      animation: rotate 25s linear infinite;
+    }
+
+    @keyframes rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero .avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 30px rgba(47, 56, 255, 0.2);
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero .lead {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+
+    .btn-resume {
+      display: inline-block;
+      padding: 0.65rem 1.5rem;
+      background: #fff;
+      color: #3858f8;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn-resume:hover {
+      background: #6e8bff;
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero .lead {
+        font-size: 1rem;
+      }
+
+      .hero .avatar {
+        width: 120px;
+        height: 120px;
+      }
+
+      .btn-resume {
+        font-size: 0.95rem;
+        padding: 0.55rem 1.2rem;
+      }
+    }
+
+    /* Section Headings – Modern Design */
+    .section-title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 50px;
+      position: relative;
+      text-align: center;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #111827;
+      position: relative;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #3858f8, #6e8bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: transform 0.3s ease;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #3858f8, #6e8bff);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+
+    .section-title h2:hover::after {
+      width: 60px;
+    }
+
+    .section-title p {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #6b7280;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .section-title h2 {
+        font-size: 1.8rem;
+      }
+
+      .section-title h2::after {
+        height: 3px;
+      }
+
+      .section-title p {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+
+
+
+  <!-- ABOUT -->
+  <section id="about" class="container-section" class="fade-section">
+    <div class="section-title">
+      <h2>About Me</h2>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <p style="font-size:17px;color:#444;line-height:1.7;">
+          I'm <strong>Kumaran S</strong>, a dedicated and detail-oriented <strong>Data Analyst</strong>
+          passionate about transforming raw data into meaningful insights. I specialize in
+          <strong>Power BI, DAX, SQL, Python, ETL</strong> and building interactive dashboards that help
+          businesses make data-driven decisions.
+        </p>
+
+        <p style="font-size:17px;color:#444;line-height:1.7;">
+          I’m currently pursuing my <strong>MCA</strong> and have completed multiple analytics projects such as
+          <strong>Blinkit Dashboard, Sales Analytics, and HR Insights Dashboard</strong>. I enjoy solving problems
+          and creating clean visual stories from complex datasets.
+        </p>
+
+        <p style="font-size:17px;color:#444;line-height:1.7;">
+          My goal is to grow as a data professional, contribute to impactful projects, and keep learning modern tools
+          and technologies that make analytics more powerful and accessible.
+        </p>
+
+        <br>
+        <!-- Skills & Tools Row by Row -->
+        <h5 style="font-weight:650;margin-bottom:20px;font-size:1.25rem;">Skills & Tools</h5>
+
+        <div class="skill-badges-container">
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" class="skill-badge">HTML</a>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" class="skill-badge">CSS</a>
+          <a href="https://www.javatpoint.com/core-java-tutorial" target="_blank" class="skill-badge">Core Java</a>
+          <a href="https://www.python.org/doc/" target="_blank" class="skill-badge">Python</a>
+          <a href="https://www.javatpoint.com/java-oops-concepts" target="_blank" class="skill-badge">OOPS</a>
+          <a href="https://www.w3schools.com/sql/" target="_blank" class="skill-badge">SQL</a>
+          <a href="https://www.w3schools.com/mongodb/" target="_blank" class="skill-badge">MongoDB</a>
+          <a href="https://git-scm.com/docs" target="_blank" class="skill-badge">Git</a>
+          <a href="https://github.com/" target="_blank" class="skill-badge">GitHub</a>
+          <a href="https://code.visualstudio.com/docs" target="_blank" class="skill-badge">VS Code</a>
+          <a href="https://www.jetbrains.com/idea/documentation/" target="_blank" class="skill-badge">IntelliJ
+            IDEA</a>
+          <a href="https://learn.microsoft.com/en-us/power-bi/" target="_blank" class="skill-badge">Power BI</a>
+          <a href="#" target="_blank" class="skill-badge">KPI Dashboards</a>
+          <a href="#" target="_blank" class="skill-badge">Data Visualization</a>
+          <a href="https://dax.guide/" target="_blank" class="skill-badge">DAX</a>
+          <a href="#" target="_blank" class="skill-badge">Data Analysis</a>
+          <a href="https://learn.microsoft.com/en-us/power-query/" target="_blank" class="skill-badge">Power Query</a>
+          <a href="https://support.microsoft.com/en-us/excel" target="_blank" class="skill-badge">Excel</a>
+        </div>
+
+        <style>
+          .skill-badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            /* increased gap between badges */
+          }
+
+          .skill-badge {
+            font-size: 1.05rem;
+            /* bigger font */
+            font-weight: 700;
+            padding: 0.75rem 1.4rem;
+            /* bigger box */
+            background: linear-gradient(135deg, #3858f8, #6e8bff);
+            color: #fff;
+            border-radius: 10px;
+            /* slightly bigger radius */
+            text-decoration: none;
+            transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+          }
+
+          .skill-badge:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(56, 88, 248, 0.3);
+            background: linear-gradient(135deg, #6e8bff, #3858f8);
+          }
+
+          /* Responsive tweaks */
+          @media (max-width: 768px) {
+            .skill-badge {
+              font-size: 0.95rem;
+              padding: 0.6rem 1.2rem;
+            }
+          }
+
+          .nav-link.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff !important;
+          }
+        </style>
+
+        <br>
+        <!-- Quick Info Cards with CGPA and Passout Year -->
+        <div class="row mt-4 g-4">
+          <!-- Education Card -->
+          <div class="col-md-4">
+            <div class="info-card gradient-blue">
+              <div class="card-icon">🎓</div>
+              <h6>Education</h6>
+              <p>
+                MCA — CGPA:8.5 — 2025<br>
+                BSc Computer Science — CGPA:8.2 — 2023
+              </p>
+            </div>
+          </div>
+
+          <!-- Experience Card -->
+          <div class="col-md-4">
+            <div class="info-card gradient-yellow">
+              <div class="card-icon">💼</div>
+              <h6>Experience</h6>
+              <p>Power BI Projects • Data Analysis • ETL</p>
+            </div>
+          </div>
+
+          <!-- Languages Card -->
+          <div class="col-md-4">
+            <div class="info-card gradient-green">
+              <div class="card-icon">🗣️</div>
+              <h6>Languages</h6>
+              <p>Tamil • English • Kannada</p>
+            </div>
+          </div>
+        </div>
+
+        <style>
+          .info-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+            /* ensures all cards have equal height */
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            cursor: default;
+          }
+
+          .info-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.15);
+          }
+
+          .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 14px;
+          }
+
+          .gradient-blue {
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+          }
+
+          .gradient-yellow {
+            background: linear-gradient(135deg, #fef9c3, #fde68a);
+          }
+
+          .gradient-green {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+          }
+
+          .info-card h6 {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #111827;
+          }
+
+          .info-card p {
+            margin: 0;
+            color: #4b5563;
+            font-size: 0.95rem;
+            line-height: 1.6;
+          }
+        </style>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="container-section" class="fade-section">
+          <div class="section-title">
+            <h2>Projects</h2>
+          </div>
+
+          <div class="row g-4">
+            <!-- Card 1 -->
+            <div class="col-lg-4 col-md-6">
+              <article class="card project-card">
+                <img src="project1.jpg" alt="Sales Dashboard">
+                <div class="card-body">
+                  <h5 class="card-title">Sales Dashboard</h5>
+                  <p class="card-text muted">Power BI sales performance dashboard using DAX, KPIs, and interactive
+                    visuals.</p>
+                  <a href="/SALES DASHBOARD 2.pbix" class="btn btn-sm btn-primary w-100">View Project</a>
+                </div>
+              </article>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-lg-4 col-md-6">
+              <article class="card project-card">
+                <img src="project2.jpg" alt="HR Analytics">
+                <div class="card-body">
+                  <h5 class="card-title">HR Analytics Dashboard</h5>
+                  <p class="card-text muted">Employee insights, attrition analysis and recruitment funnel
+                    visualization.</p>
+                  <a href="/HR_DASHBOARD_ASSIGNMENT.pbix" class="btn btn-sm btn-primary w-100">View Project</a>
+                </div>
+              </article>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-lg-4 col-md-6">
+              <article class="card project-card">
+                <img src="project3.jpg" alt="Blinkit Analysis">
+                <div class="card-body">
+                  <h5 class="card-title">Blinkit Analysis</h5>
+                  <p class="card-text muted">Python-based dataset analysis with Pandas and visual storytelling.</p>
+                  <a href="/BlinkIt Dashboard.pbix" class="btn btn-sm btn-primary w-100">View Project</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="container-section" class="fade-section">
+          <div class="section-title">
+            <h2>Contact</h2>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <p class="muted">Feel free to reach out — I'm open to freelance and full-time opportunities.</p>
+              <ul class="list-unstyled">
+                <li><strong>Email:</strong> <a href="mailto:kumaranmca1521@gmail.com">kumaranmca1521@gmail.com</a>
+                </li>
+                <li><strong>Phone:</strong> +91 8056561670</li>
+                <li><strong>Location:</strong> India</li>
+              </ul>
+            </div>
+
+            <div class="col-md-6">
+              <form onsubmit="alert('This is a demo form. Replace with your backend or mailto.'); return false;">
+                <div class="mb-2">
+                  <label class="form-label">Name</label>
+                  <input class="form-control" required>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label">Email</label>
+                  <input class="form-control" type="email" required>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label">Message</label>
+                  <textarea class="form-control" rows="3" required></textarea>
+                </div>
+                <div>
+                  <button class="btn btn-primary">Send Message</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILES / CONNECT WITH ME -->
+        <section id="profiles" class="container-section" class="fade-section">
+          <div class="section-title">
+            <h2>Connect With Me</h2>
+          </div>
+
+          <div class="profile-links">
+            <a href="https://github.com/kumaran1523" target="_blank" class="profile-link">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" alt="GitHub">
+              GitHub
+            </a>
+            <a href="https://linkedin.com/in/kumaran-s-56222529a" target="_blank" class="profile-link">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/linkedin.svg" alt="LinkedIn">
+              LinkedIn
+            </a>
+            <a href="https://instagram.com/" target="_blank" class="profile-link">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" alt="Instagram">
+              Instagram
+            </a>
+          </div>
+        </section>
+
+        <style>
+          /* Profiles Section */
+          #profiles {
+            padding: 60px 1rem;
+            text-align: center;
+            background: #f7f7f7;
+          }
+
+          #profiles .section-title h2 {
+            font-size: 1.8rem;
+            margin-bottom: 35px;
+            color: #111827;
+            font-weight: 700;
+          }
+
+          .profile-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+          }
+
+          .profile-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 24px;
+            background: #3858f8;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+          }
+
+          .profile-link img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            filter: invert(1);
+            /* makes icon white */
+            transition: transform 0.3s;
+          }
+
+          .profile-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(56, 88, 248, 0.35);
+            background: #6e8bff;
+          }
+
+          .profile-link:hover img {
+            transform: scale(1.2);
+          }
+
+          /* Responsive tweaks */
+          @media (max-width: 768px) {
+            .profile-link {
+              font-size: 0.95rem;
+              padding: 12px 18px;
+              gap: 8px;
+            }
+
+            .profile-link img {
+              width: 24px;
+              height: 24px;
+            }
+          }
+
+          /* Fade Sections (Hidden by Default) */
+          .fade-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+          }
+
+          /* When Visible */
+          .fade-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+          }
+
+          /* Back to Top Button */
+          #backToTop {
+            position: fixed;
+            bottom: 25px;
+            /* moves above the footer */
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            background: #3858f8;
+            color: #fff;
+            font-size: 22px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 9999;
+            /* ensures above footer */
+          }
+
+          #backToTop:hover {
+            transform: translateY(-3px);
+          }
+        </style>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+          <div
+            style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 12px;">
+            <div class="f-links" aria-label="Footer navigation">
+              <a href="#home">Home</a>
+              <a href="#about">About</a>
+              <a href="#projects">Projects</a>
+              <a href="#contact">Contact</a>
+            </div>
+            <div style="color:#94a3b8;font-size:0.95rem;">© 2025 Kumaran S — All rights reserved</div>
+          </div>
+        </footer>
+        <button id="backToTop">↑</button>
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+          const sections = document.querySelectorAll('section');
+          const navLinks = document.querySelectorAll('.nav-link');
+
+          window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+              const sectionTop = section.offsetTop - 100;
+              if (pageYOffset >= sectionTop) current = section.getAttribute('id');
+            });
+
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+              }
+            });
+          });
+        </script>
+        <!-- ===========================
+      JAVASCRIPT SECTION
+=========================== -->
+        <script>
+          /* 1. Smooth Scroll Navigation */
+          document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener("click", function (e) {
+              e.preventDefault();
+              const section = document.querySelector(this.getAttribute("href"));
+              if (section) {
+                section.scrollIntoView({ behavior: "smooth" });
+              }
+            });
+          });
+
+          /* 2. Navbar Shadow on Scroll */
+          window.addEventListener("scroll", function () {
+            const nav = document.querySelector(".site-nav");
+            if (window.scrollY > 50) {
+              nav.classList.add("nav-shadow");
+            } else {
+              nav.classList.remove("nav-shadow");
+            }
+          });
+
+          /* 3. Fade Sections Into View */
+          const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          }, { threshold: 0.2 });
+
+          document.querySelectorAll(".fade-section").forEach(sec => observer.observe(sec));
+
+          /* 4. Back to Top Button */
+          const topBtn = document.getElementById("backToTop");
+
+          window.addEventListener("scroll", () => {
+            topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+          });
+
+          topBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        </script>
+
+
+
+</body>
+
+</html>
