@@ -1,9 +1,9 @@
-#🌐 Personal Portfolio – Kumaran S
+# 🌐 Personal Portfolio – Kumaran S
 
 This repository contains my personal portfolio website, built using HTML, CSS, and JavaScript.
 It showcases my skills, projects, dashboards, and professional profiles in a clean and modern UI.
 
-#🚀 About This Portfolio
+# 🚀 About This Portfolio
 
   This portfolio highlights my:
   
@@ -19,7 +19,7 @@ It showcases my skills, projects, dashboards, and professional profiles in a cle
   
   It is designed with a responsive layout and includes smooth animations using JavaScript.
 
-#🛠 Tech Stack
+# 🛠 Tech Stack
 
   HTML5
   
